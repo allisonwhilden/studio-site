@@ -2,7 +2,7 @@
 title: Home
 ---
 
-# Your Studio
+# Thoughtful Things
 
 Small, carefully made iPhone apps and games. No ads, no tracking and no data collection, ever.
 

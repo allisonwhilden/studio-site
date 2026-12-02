@@ -41,8 +41,9 @@ A Claude session that has both the app repo and this repo can do steps 1 and 2 f
 
 ## Placeholders to replace
 
-- **Studio name:** `Your Studio` in `_config.yml` (`title`) and in `index.md`.
 - **Support email:** `support@yourstudio.example` in `support/index.md` and `privacy/index.md`.
+
+The studio name, Thoughtful Things, is set in `_config.yml` (`title`) and `index.md`.
 
 Use the same values as `scripts/studio.conf` in the template repo.
 
