@@ -1,0 +1,20 @@
+# House rules: studio-site
+
+This is the public website for Allison's one-person iOS studio, published with GitHub Pages from `main`. It holds the studio home page and each app's privacy and support pages. Allison works from her phone. Keep messages short.
+
+## What lives here
+
+- `index.md`: home page and the list of apps.
+- `<app-slug>/privacy/index.md` and `<app-slug>/support/index.md`: copied unchanged from an app repo's `store/privacy-policy.md` and `store/support.md`. The app repo is the source. Edit the policy there first, then copy it here.
+- `support/`, `privacy/`, `404.md`: studio-wide pages.
+- `_config.yml` and `assets/main.scss`: theme (GitHub's built-in Minima) and styles.
+
+## Rules
+
+- Never move, rename or delete an app's pages. Their URLs are built into shipped apps and App Store listings.
+- Use relative links (no leading slash), or the `relative_url` filter, so links work under `/studio-site/`.
+- No analytics, trackers, cookies or third-party scripts. The studio collects no data.
+- No other plugins than the ones GitHub Pages supports. No build step.
+- Plain words, short sentences, no em dashes.
+- Branch and PR for every change. Never push to or force-push main.
+- After a change merges, check the live page loads before telling Allison it's done.

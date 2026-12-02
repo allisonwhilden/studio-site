@@ -1,0 +1,29 @@
+# Studio website, published with GitHub Pages.
+# Live at https://allisonwhilden.github.io/studio-site/
+# Each app links to its privacy and support pages here, so never move or rename them.
+
+title: Your Studio # Placeholder: the studio name. Also change it in index.md.
+description: Small, carefully made iPhone apps and games. No ads, no tracking, no data collection.
+
+# GitHub's built-in Minima theme. Styles and dark mode are in assets/main.scss.
+theme: minima
+
+# Only these pages show in the top menu. App pages stay out of it.
+header_pages:
+  - support/index.md
+  - privacy/index.md
+
+# Every page uses the plain layout. Pages write their own top heading,
+# so the app pages copied from an app repo show their title once.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Files that belong to the repo but not the website.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock

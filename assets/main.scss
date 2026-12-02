@@ -1,0 +1,68 @@
+---
+# Site styles: Minima with system fonts, the studio accent and dark mode.
+# The front matter lines above and below must stay so Jekyll builds this file.
+---
+
+$base-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+$brand-color: #006e82;
+
+@import "minima";
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-header {
+  border-top-color: $brand-color;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111214;
+    color: #e8e8ea;
+  }
+
+  a,
+  a:visited {
+    color: #5cc4d6;
+  }
+
+  .site-header {
+    border-bottom-color: #2a2b2e;
+  }
+
+  .site-title,
+  .site-title:visited,
+  .site-nav .page-link {
+    color: #e8e8ea;
+  }
+
+  .site-nav {
+    background-color: #111214;
+    border-color: #2a2b2e;
+  }
+
+  .site-nav .menu-icon > svg path {
+    fill: #e8e8ea;
+  }
+
+  .site-footer {
+    border-top-color: #2a2b2e;
+    color: #a8a8ad;
+  }
+
+  code,
+  pre {
+    background-color: #1c1d20;
+    border-color: #2a2b2e;
+    color: #e8e8ea;
+  }
+
+  hr {
+    border-color: #2a2b2e;
+  }
+}
