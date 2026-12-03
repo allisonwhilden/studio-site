@@ -2,13 +2,13 @@
 title: Home
 ---
 
-# Your Studio
+# Thoughtful Things
 
 Small, carefully made iPhone apps and games. No ads, no tracking and no data collection, ever.
 
 ## Apps
 
-Coming soon.
+- **Loomwise**: a calm logic puzzle about weaving. Coming soon. [Support](loomwise/support/) · [Privacy](loomwise/privacy/)
 
 <!--
 Add one line per app, newest first. Use relative links (no leading slash) so they work on GitHub Pages:

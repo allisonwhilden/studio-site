@@ -2,7 +2,7 @@
 # Live at https://allisonwhilden.github.io/studio-site/
 # Each app links to its privacy and support pages here, so never move or rename them.
 
-title: Your Studio # Placeholder: the studio name. Also change it in index.md.
+title: Thoughtful Things # The studio name. Also in index.md.
 description: Small, carefully made iPhone apps and games. No ads, no tracking, no data collection.
 
 # GitHub's built-in Minima theme. Styles and dark mode are in assets/main.scss.
