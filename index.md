@@ -8,6 +8,7 @@ Small, carefully made iPhone apps and games. No ads, no tracking and no data col
 
 ## Apps
 
+- **Skein & Co.**: a cozy shop sim about running a small-town yarn store. Coming soon. [Support](skein-co/support/) · [Privacy](skein-co/privacy/)
 - **Loomwise**: a calm logic puzzle about weaving. Coming soon. [Support](loomwise/support/) · [Privacy](loomwise/privacy/)
 
 <!--
