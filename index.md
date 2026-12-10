@@ -10,7 +10,6 @@ Small, carefully made iPhone apps and games. No ads, no tracking and no data col
 
 - **Scrap Basket**: a cozy quilt puzzle where every scrap copies itself across the cloth. Coming soon. [Support](scrap-basket/support/) · [Privacy](scrap-basket/privacy/)
 - **Skein & Co.**: a cozy shop sim about running a small-town yarn store. Coming soon. [Support](skein-co/support/) · [Privacy](skein-co/privacy/)
-- **Loomwise**: a calm logic puzzle about weaving. Coming soon. [Support](loomwise/support/) · [Privacy](loomwise/privacy/)
 
 <!--
 Add one line per app, newest first. Use relative links (no leading slash) so they work on GitHub Pages:
