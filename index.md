@@ -6,6 +6,8 @@ title: Home
 
 Small, carefully made iPhone apps and games. No ads, no tracking and no data collection, ever.
 
+Made by one woman and an army of AI agents. The agents do the building. A human does the thinking. [More about the studio](about/)
+
 ## Apps
 
 - **Scrap Basket**: a cozy quilt puzzle where every scrap copies itself across the cloth. Coming soon. [Support](scrap-basket/support/) · [Privacy](scrap-basket/privacy/)
