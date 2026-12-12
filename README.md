@@ -51,6 +51,7 @@ Use the same values as `scripts/studio.conf` in the template repo.
 | --- | --- |
 | `_config.yml` | Site name, theme and menu |
 | `index.md` | Home page with the list of apps |
+| `about/index.md` | About the studio: its mission and what it stands for |
 | `support/index.md` | Studio support page |
 | `privacy/index.md` | Studio privacy page |
 | `404.md` | Page for broken links |

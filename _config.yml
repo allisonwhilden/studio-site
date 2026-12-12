@@ -10,6 +10,7 @@ theme: minima
 
 # Only these pages show in the top menu. App pages stay out of it.
 header_pages:
+  - about/index.md
   - support/index.md
   - privacy/index.md
 
