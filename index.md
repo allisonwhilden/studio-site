@@ -10,6 +10,7 @@ Made by one woman and an army of AI agents. The agents do the building. A human 
 
 ## Apps
 
+- **Heddle**: weaving drafts, WIF files and a loom tracker for handweavers, on iPhone and Apple Watch. Coming soon. [Support](heddle/support/) · [Privacy](heddle/privacy/)
 - **Scrap Basket**: a cozy quilt puzzle where every scrap copies itself across the cloth. Coming soon. [Support](scrap-basket/support/) · [Privacy](scrap-basket/privacy/)
 - **Skein & Co.**: a cozy shop sim about running a small-town yarn store. Coming soon. [Support](skein-co/support/) · [Privacy](skein-co/privacy/)
 
