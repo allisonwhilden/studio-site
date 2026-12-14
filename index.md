@@ -1,6 +1,7 @@
 ---
 title: Home
 layout: home
+draft_note: The marks along the top and side are the draft. They are the instructions for weaving this cloth.
 ---
 
 # Small, carefully made iPhone apps and games.

@@ -23,7 +23,7 @@ tide-timer/support/index.md   copy of store/support.md
 ```
 
 1. Create those two files here, and paste in the whole content of the app repo's `store/privacy-policy.md` and `store/support.md`, including the `---` lines at the top.
-2. Add the app to the top of `_data/apps.yml`. The notes at the top of that file say what each line means. Put its icon in `assets/icons/`.
+2. Add the app to the top of `_data/apps.yml`. The notes at the top of that file say what each line means. Its icon goes in `assets/icons/` when there is one.
 3. Commit, wait a minute, and check that both pages open:
    - https://allisonwhilden.github.io/studio-site/tide-timer/privacy/
    - https://allisonwhilden.github.io/studio-site/tide-timer/support/
@@ -51,12 +51,14 @@ Use the same values as `scripts/studio.conf` in the template repo.
 | --- | --- |
 | `_config.yml` | Site name, description and the promise line |
 | `index.md` | Home page headline and intro |
-| `_data/apps.yml` | The apps shown as cards on the home page |
+| `_data/apps.yml` | The apps shown on the home page |
 | `about/index.md` | About the studio: its mission and what it stands for |
 | `support/index.md` | Studio support page |
 | `privacy/index.md` | Studio privacy page |
 | `404.md` | Page for broken links |
-| `assets/main.scss` | Styles: colors, system fonts, layout and dark mode |
+| `assets/main.scss` | Styles: colors, type, layout and dark mode |
+| `assets/weave.js` | Draws the weaving draft and the cloth swatches on the home page |
+| `assets/fonts/` | The heading typeface, Besley, and its open license |
 | `assets/mark.svg`, `assets/icons/` | The studio mark and the app icons |
 | `_layouts/`, `_includes/` | The page frame: top menu (Apps, About), home page layout and footer (About, Support, Privacy) |
 | `<app-slug>/privacy/index.md`, `<app-slug>/support/index.md` | Each app's pages, copied from the app repo |

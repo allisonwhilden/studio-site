@@ -2,40 +2,40 @@
 # Site styles. The front matter lines above and below must stay so Jekyll builds this file.
 ---
 
-/* The look: an undyed linen page, a striped selvedge along the top edge,
-   serif headings in the device's own typeface, and the apps as cards.
-   Colors are named for natural dyes. Fonts are system fonts, so nothing downloads. */
+/* The look: a weaver's pattern book. Paper and ink, a sturdy Clarendon for
+   headings, small typewriter labels, and all the color kept in the cloth.
+   The home page draws a real weaving draft (assets/weave.js). */
+
+@font-face {
+  font-family: "Besley";
+  src: url("fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light dark;
 
-  --linen: #efede6;   /* page */
-  --paper: #faf9f5;   /* cards and labels */
-  --ink: #1c2226;     /* text */
-  --muted: #566068;   /* quiet text */
-  --line: #d6d2c6;    /* hairlines */
-  --stitch: #b3ad9c;  /* the row of stitches above the promise */
-  --woad: #00657a;    /* links and the studio accent */
-  --indigo: #2f4b8a;
-  --madder: #b4463c;
-  --weld: #d3a13a;
+  --paper: #f4f3ee;
+  --ink: #16191c;
+  --muted: #586067;
+  --line: #cdccc2;      /* hairlines and the draft's grid */
+  --thread: #27407e;    /* set by the draft on the home page */
+  --thread-dark: #8ea6e6;
+  --accent: var(--thread);
 
-  --font-display: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-display: "Besley", "Rockwell", "Iowan Old Style", Georgia, serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-label: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --linen: #14171a;
-    --paper: #1c2024;
-    --ink: #eceae4;
-    --muted: #a2a9ae;
-    --line: #30363b;
-    --stitch: #505960;
-    --woad: #6cc7d8;
-    --indigo: #6f8fd6;
-    --madder: #dc7166;
-    --weld: #e0b250;
+    --paper: #121416;
+    --ink: #ecebe5;
+    --muted: #a0a7ac;
+    --line: #2f3439;
+    --accent: var(--thread-dark);
   }
 }
 
@@ -61,7 +61,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--linen);
+  background: var(--paper);
   color: var(--ink);
   font: 1.0625rem/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -73,62 +73,61 @@ main {
 }
 
 .wrapper {
-  max-width: 62rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
 a {
-  color: var(--woad);
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 0.06em;
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
-  text-decoration-thickness: 0.12em;
+  color: var(--accent);
 }
 
-a:focus-visible {
-  outline: 2px solid var(--woad);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   margin: 0;
 }
 
-img {
+img,
+canvas {
   max-width: 100%;
 }
 
-/* Header */
-
-.selvedge {
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--indigo) 0 72px,
-    var(--weld) 72px 80px,
-    var(--madder) 80px 112px,
-    var(--weld) 112px 120px,
-    var(--woad) 120px 160px
-  );
+/* Small typewriter labels */
+.label {
+  margin: 0;
+  color: var(--muted);
+  font: 500 0.75rem/1.5 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
+
+/* Header */
 
 .site-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 0.5rem;
+  padding-top: 0.75rem;
   padding-bottom: 0.5rem;
 }
 
@@ -137,9 +136,12 @@ img {
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  color: var(--ink);
-  font: 600 1.125rem/1.2 var(--font-display);
+  font: 700 1.0625rem/1.2 var(--font-display);
   text-decoration: none;
+}
+
+.brand:hover {
+  color: inherit;
 }
 
 .brand-mark {
@@ -151,7 +153,7 @@ img {
 }
 
 .mark-warp {
-  fill: var(--woad);
+  fill: var(--accent);
 }
 
 .site-nav {
@@ -165,8 +167,9 @@ img {
   align-items: center;
   min-height: 2.75rem;
   padding: 0 0.75rem;
-  color: var(--ink);
-  font-weight: 500;
+  font: 500 0.8125rem/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -174,145 +177,190 @@ img {
   text-decoration: underline;
 }
 
-/* Home */
+/* Home: headline */
 
 .hero {
-  padding: clamp(2.25rem, 7vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem);
+  padding: clamp(1.75rem, 6vw, 4rem) 0 clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .hero h1 {
-  max-width: 21ch;
-  font-size: clamp(2.2rem, calc(1.3rem + 4.4vw), 3.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  max-width: 16ch;
+  font-size: clamp(2.5rem, calc(1.1rem + 6.2vw), 5.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 .hero p {
   max-width: 34rem;
-  margin: 1.25rem 0 0;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   font-size: 1.1875rem;
   line-height: 1.5;
 }
 
-/* The promise: one plain line under a short row of stitches. */
-.hero .promise {
-  margin-top: 2rem;
-  font: 600 1.3125rem/1.3 var(--font-display);
-  text-wrap: balance;
+/* Home: the weaving draft */
+
+.draft {
+  margin: 0;
 }
 
-.hero .promise::before {
-  content: "";
+.draft-canvas {
   display: block;
-  width: 3.5rem;
-  margin-bottom: 1rem;
-  border-top: 2px dashed var(--stitch);
+  width: 100%;
+  height: 18rem;
+  /* Shown only if the script does not run: a plain twill. */
+  background: repeating-linear-gradient(45deg, #27407e 0 6px, #e9e2d0 6px 12px);
 }
+
+.draft.is-live .draft-canvas {
+  background: none;
+}
+
+.draft-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.draft-name {
+  margin: 0.1rem 0 0;
+  font: 750 1.5rem/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.draft-note {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.draft-next {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: 0;
+  font: 600 0.8125rem/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.draft-next:hover {
+  background: var(--accent);
+}
+
+.draft-about {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Home: the promise */
+
+.promise {
+  margin: clamp(3rem, 9vw, 5.5rem) 0 0;
+  font: 750 clamp(1.75rem, calc(1.2rem + 2.4vw), 2.75rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.promise span {
+  display: block;
+}
+
+/* Home: the apps, each under a scrap of cloth */
 
 .apps {
-  padding: 1rem 0 clamp(3rem, 8vw, 5rem);
+  padding: clamp(3rem, 9vw, 5.5rem) 0 clamp(3rem, 8vw, 5rem);
 }
 
 .apps h2 {
   padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--ink);
   font-size: 1.5rem;
 }
 
-.app-grid {
+.app-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 2.75rem 2rem;
+  margin: 2rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.app-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.25rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.app {
+  min-width: 0;
 }
 
-.app-head {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
+.app-swatch {
+  height: 128px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+  transform: rotate(-0.8deg);
+}
+
+.app:nth-child(3n + 2) .app-swatch {
+  transform: rotate(0.7deg);
+}
+
+.app:nth-child(3n + 3) .app-swatch {
+  transform: rotate(-0.3deg);
+}
+
+.app-swatch canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Shown only if the script does not run. */
+.app-swatch canvas:not(.is-live) {
+  background: var(--line);
 }
 
 .app-icon {
-  flex: none;
-  width: 64px;
-  height: 64px;
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: -3.25rem 0 0.75rem 0.75rem;
   border-radius: 22.5%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 0 3px var(--paper);
 }
 
-.app-head h3 {
-  font-size: 1.3125rem;
-}
-
-.app-kind {
-  margin: 0.15rem 0 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+.app h3 {
+  margin-top: 0.2rem;
+  font-size: 1.875rem;
 }
 
 .app-pitch {
-  flex: 1;
-  margin: 0;
+  margin: 0.6rem 0 0;
 }
 
-.app-foot {
+.app-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line);
+  gap: 0 1.25rem;
+  margin: 0.4rem 0 0;
   font-size: 0.9375rem;
 }
 
-.app-status {
+.app-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--muted);
-}
-
-.app-status::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--app);
+  min-height: 2.75rem;
 }
 
 .app-store {
   font-weight: 600;
-}
-
-.app-links {
-  display: inline-flex;
-  gap: 0.25rem;
-  margin-right: -0.5rem;
-}
-
-.app-links a,
-.app-store {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-}
-
-.app-store {
-  padding-left: 0;
 }
 
 /* Text pages: About, Support, Privacy and each app's pages */
@@ -323,12 +371,14 @@ img {
 }
 
 .prose h1 {
-  font-size: clamp(2rem, calc(1.5rem + 2.4vw), 2.75rem);
-  letter-spacing: -0.015em;
+  font-size: clamp(2.25rem, calc(1.5rem + 3vw), 3.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 .prose h2 {
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   font-size: 1.5rem;
 }
 
@@ -336,6 +386,7 @@ img {
   margin-top: 1.75rem;
   font-family: var(--font-body);
   font-size: 1.125rem;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0;
 }
@@ -357,10 +408,8 @@ img {
 
 .prose code {
   padding: 0.1em 0.35em;
-  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  font-size: 0.9em;
+  font: 0.875em var(--font-label);
   overflow-wrap: anywhere;
 }
 
@@ -387,8 +436,8 @@ img {
 /* Footer */
 
 .site-footer {
-  padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--line);
+  padding: 1.25rem 0 2.5rem;
+  border-top: 2px solid var(--ink);
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -406,10 +455,16 @@ img {
   min-height: 2.75rem;
   padding: 0 0.75rem;
   color: var(--ink);
-  font-weight: 500;
+  font: 500 0.8125rem/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .site-footer p {
   max-width: 40rem;
   margin: 0.5rem 0 0;
+}
+
+.site-footer .label {
+  margin-top: 1rem;
 }

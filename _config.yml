@@ -5,8 +5,11 @@
 title: Thoughtful Things # The studio name. Also in index.md.
 description: Small, carefully made iPhone apps and games. No ads, no tracking, no data collection.
 
-# The promise shown under the intro on the home page.
-promise: No ads. No tracking. No data collection, ever.
+# The promise on the home page. Each line shows on a row of its own.
+promise:
+  - No ads.
+  - No tracking.
+  - No data collection, ever.
 
 # The site has its own look: page frames in _layouts and _includes, styles in
 # assets/main.scss. Minima stays as GitHub's fallback theme and is not used.

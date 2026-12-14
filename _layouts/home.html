@@ -3,34 +3,43 @@ layout: base
 ---
 <section class="hero">
   {{ content }}
-  <p class="promise">{{ site.promise | escape }}</p>
 </section>
+
+<figure class="draft" id="draft">
+  <canvas class="draft-canvas" role="img" aria-label="A weaving draft and the cloth it makes."></canvas>
+  <figcaption class="draft-caption">
+    <div aria-live="polite">
+      <p class="label" id="draft-count">A weaving draft</p>
+      <p class="draft-name" id="draft-name">2/2 twill</p>
+      <p class="draft-note" id="draft-note">Threaded 1 2 3 4. Each thread goes over two, under two.</p>
+    </div>
+    <button type="button" class="draft-next" id="draft-next" hidden>Weave another</button>
+  </figcaption>
+  {% if page.draft_note %}<p class="draft-about">{{ page.draft_note | escape }}</p>{% endif %}
+</figure>
+
+<p class="promise">{% for line in site.promise %}<span>{{ line | escape }}</span> {% endfor %}</p>
 
 <section class="apps" id="apps" aria-labelledby="apps-heading">
   <h2 id="apps-heading">Apps</h2>
-  <ul class="app-grid">
+  <ul class="app-list">
     {% for app in site.data.apps %}
-    <li class="app-card" style="--app: {{ app.color | default: 'currentColor' }}">
-      <div class="app-head">
-        <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="64" height="64">
-        <div>
-          <h3>{{ app.name | escape }}</h3>
-          <p class="app-kind">{{ app.kind | escape }}</p>
-        </div>
+    <li class="app">
+      <div class="app-swatch swatch-{{ app.swatch | default: 'plain' }}">
+        <canvas data-swatch="{{ app.swatch }}" aria-hidden="true"></canvas>
       </div>
+      {% if app.icon %}<img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="72" height="72">{% endif %}
+      <p class="label">{{ app.kind | escape }}{% unless app.app_store %} · {{ app.status | default: "Coming soon" | escape }}{% endunless %}</p>
+      <h3>{{ app.name | escape }}</h3>
       <p class="app-pitch">{{ app.pitch | escape }}</p>
-      <div class="app-foot">
-        {% if app.app_store %}
-        <a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>
-        {% else %}
-        <span class="app-status">{{ app.status | default: "Coming soon" | escape }}</span>
-        {% endif %}
-        <span class="app-links">
-          <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
-          <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
-        </span>
-      </div>
+      <p class="app-links">
+        {% if app.app_store %}<a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>{% endif %}
+        <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
+        <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
+      </p>
     </li>
     {% endfor %}
   </ul>
 </section>
+
+<script src="{{ '/assets/weave.js' | relative_url }}" defer></script>

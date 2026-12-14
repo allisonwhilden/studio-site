@@ -5,10 +5,12 @@ This is the public website for Allison's one-person iOS studio, published with G
 ## What lives here
 
 - `index.md`: home page headline and intro.
-- `_data/apps.yml`: the apps shown as cards on the home page. Icons are in `assets/icons/`.
+- `_data/apps.yml`: the apps shown on the home page. Icons go in `assets/icons/`.
 - `<app-slug>/privacy/index.md` and `<app-slug>/support/index.md`: copied unchanged from an app repo's `store/privacy-policy.md` and `store/support.md`. The app repo is the source. Edit the policy there first, then copy it here.
 - `support/`, `privacy/`, `404.md`: studio-wide pages.
-- `_layouts/`, `_includes/` and `assets/main.scss`: the site's own page frame and styles. System fonts only. Minima stays in `_config.yml` as a fallback and is not used.
+- `_layouts/`, `_includes/` and `assets/main.scss`: the site's own page frame and styles. Minima stays in `_config.yml` as a fallback and is not used.
+- `assets/weave.js`: draws the weaving draft and the cloth swatches on the home page. Our own script, no libraries.
+- `assets/fonts/`: the heading typeface (Besley, open license), served from this site. Never load fonts from another site.
 - `assets/main.scss` is built by GitHub's old Sass. Wrap mixed-unit math in `calc()`.
 
 ## Rules
