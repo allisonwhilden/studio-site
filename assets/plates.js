@@ -1,6 +1,6 @@
 /* Draws the picture above each app on the home page. Each app has its own small
    thing to play with: Heddle weaves a draft, Scrap Basket shakes out a quilt,
-   Skein & Co. knits another piece while the shop cat looks on.
+   Skein & Co. knits another piece.
    A new app gets a new entry in PLATES below.
    Plain script, no libraries. Without it the page still reads fine. */
 (function () {
@@ -335,7 +335,7 @@
     return made;
   }
 
-  /* ---------- Skein & Co.: knit another piece, while the shop cat looks on ---------- */
+  /* ---------- Skein & Co.: knit another piece ---------- */
 
   // The app's own pictures and dye colors. Each knitted thing is drawn in light gray
   // and tinted with the yarn, the same way the app does it.
@@ -410,25 +410,36 @@
     ctx.imageSmoothingQuality = "high";
     var k = knitFor(state.turn), prev = state.turn > 0 ? knitFor(state.turn - 1) : null;
     var again = function () { plate.render(animate); };
-    var sit = picture(base, "cat-sit", again), bat = picture(base, "cat-bat", again), skeinImg = picture(base, "skein", again);
+    var skeinImg = picture(base, "skein", again);
     var piece = knitPicture(base, k, again);
     var old = prev && animate ? knitPicture(base, prev, again) : null;
     var made = {
       name: k.knit.name + " in " + k.first[0] + (k.second ? " and " + k.second[0] : ""),
-      alt: "A knitted " + k.knit.name.toLowerCase() + " beside a skein of yarn. An orange cat peeks up from below."
+      alt: "A knitted " + k.knit.name.toLowerCase() + " beside a skein of yarn."
     };
     // Fetch the next piece now, so the next tap does not wait.
     var next = knitFor(state.turn + 1), nextFiles = knitFiles(next);
     for (var n = 0; n < nextFiles.length; n++) picture(base, nextFiles[n]);
 
-    var size = Math.min(H * 0.9, 300), pieceX = W * 0.56 - size / 2, pieceY = H * 0.5 - size / 2;
+    var size = Math.min(H * 0.9, 300), pieceX = W * 0.46 - size / 2, pieceY = H * 0.5 - size / 2;
     var skeinSize = size * 0.38, skeinX = W - skeinSize - W * 0.02, skeinY = H - skeinSize - H * 0.04;
-    var catW = Math.max(92, Math.min(150, W * 0.29)), catH = catW * 132 / 168, catX = W * 0.04;
     var skein = skeinImg ? tinted(skeinImg, k.first[1]) : null;
 
+    // A needle from its knob to its point.
+    var needle = function (x1, y1, x2, y2) {
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#8a5a2e";
+      ctx.lineWidth = Math.max(4, size * 0.022);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = "#d9a866";
+      ctx.lineWidth = Math.max(2, size * 0.011);
+      ctx.beginPath(); ctx.moveTo(x1, y1 - 0.5); ctx.lineTo(x2, y2 - 0.5); ctx.stroke();
+      ctx.fillStyle = "#8a5a2e";
+      ctx.beginPath(); ctx.arc(x1, y1, Math.max(4, size * 0.026), 0, Math.PI * 2); ctx.fill();
+    };
+
     // rowsShown: how much of the piece is knitted, from 0 to 1, bottom up.
-    // peek: how far the cat has come up, from 0 (just the ears and eyes) to 1.
-    var scene = function (shown, rowsShown, peek, batting, working) {
+    var scene = function (shown, rowsShown, working) {
       ctx.fillStyle = SHOP_PAPER;
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = "rgba(90,61,43,0.10)";
@@ -440,65 +451,48 @@
         var cut = Math.round(240 * (1 - rowsShown));
         ctx.drawImage(shown, 0, cut, 240, 240 - cut, pieceX, pieceY + size * cut / 240, size, size * (240 - cut) / 240);
         if (working && skein) {
-          // A wooden needle holds the row being knitted. It tips a little with each row.
-          var edge = pieceY + size * cut / 240, tip = (Math.round(rowsShown * 24) % 2 ? 1 : -1) * size * 0.012;
-          ctx.lineCap = "round";
-          ctx.strokeStyle = "#8a5a2e";
-          ctx.lineWidth = Math.max(4, size * 0.022);
-          ctx.beginPath();
-          ctx.moveTo(pieceX + size * 0.06, edge + tip);
-          ctx.lineTo(pieceX + size * 0.97, edge - tip);
-          ctx.stroke();
-          ctx.strokeStyle = "#d9a866";
-          ctx.lineWidth = Math.max(2, size * 0.011);
-          ctx.beginPath();
-          ctx.moveTo(pieceX + size * 0.07, edge + tip - 0.5);
-          ctx.lineTo(pieceX + size * 0.96, edge - tip - 0.5);
-          ctx.stroke();
-          ctx.fillStyle = "#8a5a2e";
-          ctx.beginPath();
-          ctx.arc(pieceX + size * 0.06, edge + tip, Math.max(4, size * 0.024), 0, Math.PI * 2);
-          ctx.fill();
+          // Two wooden needles. One holds the row. The other works across it and
+          // dips with each stitch row.
+          var edge = pieceY + size * cut / 240, odd = Math.round(rowsShown * 24) % 2;
+          var tip = (odd ? 1 : -1) * size * 0.01, dip = odd ? size * 0.02 : 0;
+          needle(pieceX + size * 0.04, edge + tip, pieceX + size * 0.84, edge - tip);
+          needle(pieceX + size * 1.12, edge - size * 0.2 + dip, pieceX + size * 0.6, edge + size * 0.05 + dip);
           // The working yarn, from the skein to the row being knitted.
           ctx.strokeStyle = k.first[1];
           ctx.lineWidth = 2;
           ctx.lineCap = "round";
           ctx.beginPath();
           ctx.moveTo(skeinX + skeinSize * 0.3, skeinY + skeinSize * 0.35);
-          ctx.quadraticCurveTo(skeinX - size * 0.05, pieceY - size * 0.02 + size * cut / 240, pieceX + size * 0.62, pieceY + size * (cut / 240 + 0.06));
+          ctx.quadraticCurveTo(skeinX - size * 0.02, pieceY + size * (cut / 240 + 0.22), pieceX + size * 0.68, pieceY + size * (cut / 240 + 0.02));
           ctx.stroke();
         }
       }
-      var cat = batting && bat ? bat : sit;
-      if (cat) ctx.drawImage(cat, catX, H - catH * (0.46 + 0.4 * peek), catW, catH);
     };
 
-    if (!animate || still.matches || !piece || !sit || !skein || (prev && !old)) {
+    if (!animate || still.matches || !piece || !skein || (prev && !old)) {
       stop(state);
-      scene(piece, 1, 0, false, false);
+      scene(piece, 1, false);
       return made;
     }
 
     // Rip out the old piece, then knit the new one row by row at a knitter's uneven pace.
-    // The cat comes up to watch, and every third time it has a bat at the yarn.
     var pace = seeded(state.turn + 29), rowTimes = [], clock = old ? 380 : 0, ROWS = 24;
     for (var r = 0; r < ROWS; r++) {
       clock += 34 + pace() * 40 + (pace() < 0.14 ? 110 + pace() * 90 : 0);
       rowTimes.push(clock);
     }
-    var knitEnd = clock, stay = knitEnd + 900, end = stay + 700;
-    var batting = state.turn % 3 === 2;
+    // The needles hold the last row for a moment before they come out.
+    var end = clock + 260;
     run(state, function (ms) {
-      var peek = ms < 260 ? easeOut(ms / 260) : ms < stay ? 1 : Math.max(0, 1 - easeInOut((ms - stay) / 700));
       if (old && ms < 320) {
-        scene(old, 1 - ms / 320, peek, false, false);
+        scene(old, 1 - ms / 320, false);
       } else {
         var rowsDone = 0;
         while (rowsDone < ROWS && rowTimes[rowsDone] <= ms) rowsDone++;
-        scene(piece, rowsDone / ROWS, peek, batting && ms < stay, rowsDone < ROWS);
+        scene(piece, Math.max(rowsDone, 1) / ROWS, ms < end && ms >= (old ? 320 : 0));
       }
       if (ms < end) return false;
-      scene(piece, 1, 0, false, false);
+      scene(piece, 1, false);
       return true;
     });
     return made;
