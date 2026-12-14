@@ -1,0 +1,39 @@
+---
+layout: base
+---
+<section class="hero">
+  {{ content }}
+  <ul class="promise" aria-label="Our promise">
+    {% for line in site.promise %}<li>{{ line | escape }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="apps" id="apps" aria-labelledby="apps-heading">
+  <h2 id="apps-heading">Apps</h2>
+  <ul class="app-grid">
+    {% for app in site.data.apps %}
+    <li class="app-card" style="--app: {{ app.color | default: 'currentColor' }}">
+      <div class="app-head">
+        <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="64" height="64">
+        <div>
+          <h3>{{ app.name | escape }}</h3>
+          <p class="app-kind">{{ app.kind | escape }}</p>
+        </div>
+      </div>
+      <p class="app-pitch">{{ app.pitch | escape }}</p>
+      <div class="app-foot">
+        {% if app.app_store %}
+        <a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>
+        {% else %}
+        <span class="app-status">{{ app.status | default: "Coming soon" | escape }}</span>
+        {% endif %}
+        <span class="app-links">
+          <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
+          <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
+        </span>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

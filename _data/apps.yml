@@ -1,0 +1,37 @@
+# The apps on the home page, newest first. One entry per app.
+#
+# name:      the app's name
+# slug:      its folder here, where its support and privacy pages live
+# kind:      two or three words for what it is
+# pitch:     one sentence
+# icon:      a picture in assets/icons/
+# color:     the app's own color, used for the small dot on its card
+# status:    shown until the app is live, for example "Coming soon"
+# app_store: the App Store link. Add it when the app is live and it replaces the status.
+
+- name: Heddle
+  slug: heddle
+  kind: Weaving app
+  pitch: Weaving drafts, WIF files and a loom tracker for handweavers, on iPhone and Apple Watch.
+  icon: assets/icons/heddle.svg
+  color: "#3a5ba0"
+  status: Coming soon
+  app_store:
+
+- name: Scrap Basket
+  slug: scrap-basket
+  kind: Puzzle game
+  pitch: A cozy quilt puzzle where every scrap copies itself across the cloth.
+  icon: assets/icons/scrap-basket.svg
+  color: "#c2554a"
+  status: Coming soon
+  app_store:
+
+- name: Skein & Co.
+  slug: skein-co
+  kind: Shop sim
+  pitch: A cozy shop sim about running a small-town yarn store.
+  icon: assets/icons/skein-co.svg
+  color: "#d3a13a"
+  status: Coming soon
+  app_store:
