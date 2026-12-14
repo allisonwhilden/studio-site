@@ -3,10 +3,7 @@ layout: base
 ---
 <section class="hero">
   {{ content }}
-  <ul class="promise" aria-label="Our promise">
-    {% for line in site.promise %}<li>{{ line | escape }}</li>
-    {% endfor %}
-  </ul>
+  <p class="promise">{{ site.promise | escape }}</p>
 </section>
 
 <section class="apps" id="apps" aria-labelledby="apps-heading">

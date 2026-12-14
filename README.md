@@ -49,7 +49,7 @@ Use the same values as `scripts/studio.conf` in the template repo.
 
 | File | What it is |
 | --- | --- |
-| `_config.yml` | Site name, description and the promise label |
+| `_config.yml` | Site name, description and the promise line |
 | `index.md` | Home page headline and intro |
 | `_data/apps.yml` | The apps shown as cards on the home page |
 | `about/index.md` | About the studio: its mission and what it stands for |

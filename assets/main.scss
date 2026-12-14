@@ -14,7 +14,7 @@
   --ink: #1c2226;     /* text */
   --muted: #566068;   /* quiet text */
   --line: #d6d2c6;    /* hairlines */
-  --stitch: #b3ad9c;  /* the stitching on the promise label */
+  --stitch: #b3ad9c;  /* the row of stitches above the promise */
   --woad: #00657a;    /* links and the studio accent */
   --indigo: #2f4b8a;
   --madder: #b4463c;
@@ -194,44 +194,19 @@ img {
   line-height: 1.5;
 }
 
-/* The promise, set like a sewn-in label. */
-.promise {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
-  margin: 2rem 0 0 5px;
-  padding: 0.7rem 1rem;
-  list-style: none;
-  background: var(--paper);
-  border: 1.5px dashed var(--stitch);
-  border-radius: 5px;
-  box-shadow: 0 0 0 5px var(--paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+/* The promise: one plain line under a short row of stitches. */
+.hero .promise {
+  margin-top: 2rem;
+  font: 600 1.3125rem/1.3 var(--font-display);
+  text-wrap: balance;
 }
 
-.promise li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.promise li::before {
+.hero .promise::before {
   content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 1px;
-  background: var(--indigo);
-}
-
-.promise li:nth-child(3n + 2)::before {
-  background: var(--madder);
-}
-
-.promise li:nth-child(3n + 3)::before {
-  background: var(--weld);
+  display: block;
+  width: 3.5rem;
+  margin-bottom: 1rem;
+  border-top: 2px dashed var(--stitch);
 }
 
 .apps {
