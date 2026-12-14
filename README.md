@@ -49,15 +49,15 @@ Use the same values as `scripts/studio.conf` in the template repo.
 
 | File | What it is |
 | --- | --- |
-| `_config.yml` | Site name, description and the promise line |
-| `index.md` | Home page headline and intro |
+| `_config.yml` | Site name, description and the promise |
+| `index.md` | Home page headline and intro. A word between `*stars*` gets the pencil underline |
 | `_data/apps.yml` | The apps shown on the home page |
 | `about/index.md` | About the studio: its mission and what it stands for |
 | `support/index.md` | Studio support page |
 | `privacy/index.md` | Studio privacy page |
 | `404.md` | Page for broken links |
 | `assets/main.scss` | Styles: colors, type, layout and dark mode |
-| `assets/weave.js` | Draws the weaving draft and the cloth swatches on the home page |
+| `assets/plates.js` | Draws the picture above each app on the home page |
 | `assets/fonts/` | The heading typeface, Besley, and its open license |
 | `assets/mark.svg`, `assets/icons/` | The studio mark and the app icons |
 | `_layouts/`, `_includes/` | The page frame: top menu (Apps, About), home page layout and footer (About, Support, Privacy) |

@@ -9,7 +9,8 @@ This is the public website for Allison's one-person iOS studio, published with G
 - `<app-slug>/privacy/index.md` and `<app-slug>/support/index.md`: copied unchanged from an app repo's `store/privacy-policy.md` and `store/support.md`. The app repo is the source. Edit the policy there first, then copy it here.
 - `support/`, `privacy/`, `404.md`: studio-wide pages.
 - `_layouts/`, `_includes/` and `assets/main.scss`: the site's own page frame and styles. Minima stays in `_config.yml` as a fallback and is not used.
-- `assets/weave.js`: draws the weaving draft and the cloth swatches on the home page. Our own script, no libraries.
+- `assets/plates.js`: draws the picture above each app on the home page. Each app gets its own. Our own script, no libraries.
+- The studio's look is not about any one craft: paper, ink, Besley headings, typewriter labels and a red pencil. Subject matter belongs in an app's own picture.
 - `assets/fonts/`: the heading typeface (Besley, open license), served from this site. Never load fonts from another site.
 - `assets/main.scss` is built by GitHub's old Sass. Wrap mixed-unit math in `calc()`.
 

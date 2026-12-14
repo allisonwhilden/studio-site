@@ -1,12 +1,6 @@
 <header class="site-header">
   <div class="wrapper site-header-row">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
-        <g class="mark-weft"><rect x="0" y="0" width="12" height="5" rx="1.5"/><rect x="0" y="7" width="12" height="5" rx="1.5"/><rect x="14" y="14" width="12" height="5" rx="1.5"/><rect x="14" y="21" width="12" height="5" rx="1.5"/></g>
-        <g class="mark-warp"><rect x="14" y="0" width="5" height="12" rx="1.5"/><rect x="21" y="0" width="5" height="12" rx="1.5"/><rect x="0" y="14" width="5" height="12" rx="1.5"/><rect x="7" y="14" width="5" height="12" rx="1.5"/></g>
-      </svg>
-      <span>{{ site.title | escape }}</span>
-    </a>
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}<span class="brand-star" aria-hidden="true">*</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="{{ '/' | relative_url }}#apps">Apps</a>
       <a href="{{ '/about/' | relative_url }}">About</a>
