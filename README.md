@@ -60,5 +60,6 @@ Use the same values as `scripts/studio.conf` in the template repo.
 | `assets/plates.js` | Draws the picture above each app on the home page |
 | `assets/fonts/` | The heading typeface, Besley, and its open license |
 | `assets/mark.svg`, `assets/icons/` | The studio mark and the app icons |
+| `assets/skein-co/` | Art for the Skein & Co. picture: the knitted pieces, the skein and the cat. Copied from the app repo, which is the source |
 | `_layouts/`, `_includes/` | The page frame: top menu (Apps, About), home page layout and footer (About, Support, Privacy) |
 | `<app-slug>/privacy/index.md`, `<app-slug>/support/index.md` | Each app's pages, copied from the app repo |

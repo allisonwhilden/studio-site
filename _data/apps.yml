@@ -35,8 +35,8 @@
   slug: skein-co
   kind: Shop sim
   pitch: A cozy shop sim about running a small-town yarn store.
-  plate: knit
-  plate_action: Change the yarn
+  plate: shop
+  plate_action: Knit another
   icon:
   status: Coming soon
   app_store:

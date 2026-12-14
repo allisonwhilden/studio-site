@@ -11,7 +11,7 @@ layout: base
     {% for app in site.data.apps %}
     <li class="app">
       {% if app.plate %}
-      <div class="plate plate-{{ app.plate }}" data-plate="{{ app.plate }}">
+      <div class="plate plate-{{ app.plate }}" data-plate="{{ app.plate }}" data-art="{{ app.slug | prepend: '/assets/' | append: '/' | relative_url }}">
         <canvas role="img" aria-label="A picture made for {{ app.name | escape }}."></canvas>
         <div class="plate-bar">
           <span class="label plate-name" aria-live="polite"></span>
