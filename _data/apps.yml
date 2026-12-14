@@ -1,0 +1,42 @@
+# The apps on the home page, newest first. One entry per app.
+#
+# name:        the app's name
+# slug:        its folder here, where its support and privacy pages live
+# kind:        two or three words for what it is
+# pitch:       one sentence
+# plate:       the picture drawn above it. Each one is made for its app in assets/plates.js.
+#              Leave empty for an app with no picture yet.
+# plate_action: the words on the button that redraws the picture
+# icon:        the app's icon, a picture in assets/icons/. Leave empty until there is one.
+# status:      shown until the app is live, for example "Coming soon"
+# app_store:   the App Store link. Add it when the app is live and it replaces the status.
+
+- name: Heddle
+  slug: heddle
+  kind: Weaving app
+  pitch: Weaving drafts, WIF files and a loom tracker for handweavers, on iPhone and Apple Watch.
+  plate: draft
+  plate_action: Weave another
+  icon:
+  status: Coming soon
+  app_store:
+
+- name: Scrap Basket
+  slug: scrap-basket
+  kind: Puzzle game
+  pitch: A cozy quilt puzzle where every scrap copies itself across the cloth.
+  plate: quilt
+  plate_action: Shake the basket
+  icon:
+  status: Coming soon
+  app_store:
+
+- name: Skein & Co.
+  slug: skein-co
+  kind: Shop sim
+  pitch: A cozy shop sim about running a small-town yarn store.
+  plate: shop
+  plate_action: Knit another
+  icon:
+  status: Coming soon
+  app_store:

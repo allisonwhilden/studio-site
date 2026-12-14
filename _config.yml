@@ -5,17 +5,25 @@
 title: Thoughtful Things # The studio name. Also in index.md.
 description: Small, carefully made iPhone apps and games. No ads, no tracking, no data collection.
 
-# GitHub's built-in Minima theme. Styles and dark mode are in assets/main.scss.
+# The promise on the home page. The struck words are crossed out in pencil,
+# then "instead" follows. "says" is the plain sentence read aloud by screen readers.
+promise:
+  says: No ads. No tracking. No data collection, ever.
+  struck:
+    - Ads.
+    - Tracking.
+    - Data collection.
+  instead: None of it, ever.
+
+# The site has its own look: page frames in _layouts and _includes, styles in
+# assets/main.scss. Minima stays as GitHub's fallback theme and is not used.
 theme: minima
 
-# Only these pages show in the top menu. App pages stay out of it.
-header_pages:
-  - about/index.md
-  - support/index.md
-  - privacy/index.md
+# The top menu (Apps, About) is in _includes/header.html.
+# Support and Privacy are in the footer, _includes/footer.html.
 
-# Every page uses the plain layout. Pages write their own top heading,
-# so the app pages copied from an app repo show their title once.
+# Every page uses the plain text layout unless it asks for another. Pages write
+# their own top heading, so the app pages copied from an app repo show their title once.
 defaults:
   - scope:
       path: ""

@@ -23,7 +23,7 @@ tide-timer/support/index.md   copy of store/support.md
 ```
 
 1. Create those two files here, and paste in the whole content of the app repo's `store/privacy-policy.md` and `store/support.md`, including the `---` lines at the top.
-2. Add the app to the Apps list in `index.md`. A sample line is in the comment there.
+2. Add the app to the top of `_data/apps.yml`. The notes at the top of that file say what each line means. Its icon goes in `assets/icons/` when there is one.
 3. Commit, wait a minute, and check that both pages open:
    - https://allisonwhilden.github.io/studio-site/tide-timer/privacy/
    - https://allisonwhilden.github.io/studio-site/tide-timer/support/
@@ -49,12 +49,17 @@ Use the same values as `scripts/studio.conf` in the template repo.
 
 | File | What it is |
 | --- | --- |
-| `_config.yml` | Site name, theme and menu |
-| `index.md` | Home page with the list of apps |
+| `_config.yml` | Site name, description and the promise |
+| `index.md` | Home page headline and intro. A word between `*stars*` gets the pencil underline |
+| `_data/apps.yml` | The apps shown on the home page |
 | `about/index.md` | About the studio: its mission and what it stands for |
 | `support/index.md` | Studio support page |
 | `privacy/index.md` | Studio privacy page |
 | `404.md` | Page for broken links |
-| `assets/main.scss` | Styles: system fonts, the accent color and dark mode |
-| `_includes/footer.html` | A one-line footer in place of the theme's |
+| `assets/main.scss` | Styles: colors, type, layout and dark mode |
+| `assets/plates.js` | Draws the picture above each app on the home page |
+| `assets/fonts/` | The heading typeface, Besley, and its open license |
+| `assets/mark.svg`, `assets/icons/` | The studio mark and the app icons |
+| `assets/skein-co/` | Art for the Skein & Co. picture: the knitted pieces and the skein. Copied from the app repo, which is the source |
+| `_layouts/`, `_includes/` | The page frame: top menu (Apps, About), home page layout and footer (About, Support, Privacy) |
 | `<app-slug>/privacy/index.md`, `<app-slug>/support/index.md` | Each app's pages, copied from the app repo |

@@ -4,10 +4,16 @@ This is the public website for Allison's one-person iOS studio, published with G
 
 ## What lives here
 
-- `index.md`: home page and the list of apps.
+- `index.md`: home page headline and intro.
+- `_data/apps.yml`: the apps shown on the home page. Icons go in `assets/icons/`.
 - `<app-slug>/privacy/index.md` and `<app-slug>/support/index.md`: copied unchanged from an app repo's `store/privacy-policy.md` and `store/support.md`. The app repo is the source. Edit the policy there first, then copy it here.
 - `support/`, `privacy/`, `404.md`: studio-wide pages.
-- `_config.yml` and `assets/main.scss`: theme (GitHub's built-in Minima) and styles.
+- `_layouts/`, `_includes/` and `assets/main.scss`: the site's own page frame and styles. Minima stays in `_config.yml` as a fallback and is not used.
+- `assets/plates.js`: draws the picture above each app on the home page. Each app gets its own. Our own script, no libraries.
+- `assets/<app-slug>/`: art an app's picture uses. `assets/skein-co/` holds copies of the Skein & Co. app art (knitted pieces, skein). The app repo is the source. Copy again from there when the art changes, and keep the file names.
+- The studio's look is not about any one craft: paper, ink, Besley headings, typewriter labels and a red pencil. Subject matter belongs in an app's own picture.
+- `assets/fonts/`: the heading typeface (Besley, open license), served from this site. Never load fonts from another site.
+- `assets/main.scss` is built by GitHub's old Sass. Wrap mixed-unit math in `calc()`.
 
 ## Rules
 

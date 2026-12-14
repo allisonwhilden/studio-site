@@ -1,0 +1,46 @@
+---
+layout: base
+---
+<section class="hero">
+  {{ content }}
+</section>
+
+<section class="apps" id="apps" aria-labelledby="apps-heading">
+  <h2 id="apps-heading">Apps</h2>
+  <ul class="app-list">
+    {% for app in site.data.apps %}
+    <li class="app">
+      {% if app.plate %}
+      <div class="plate plate-{{ app.plate }}" data-plate="{{ app.plate }}" data-art="{{ app.slug | prepend: '/assets/' | append: '/' | relative_url }}">
+        <canvas role="img" aria-label="A picture made for {{ app.name | escape }}."></canvas>
+        <div class="plate-bar">
+          <span class="label plate-name" aria-live="polite"></span>
+          <button type="button" class="plate-next" hidden>{{ app.plate_action | default: "Another" | escape }}</button>
+        </div>
+      </div>
+      {% endif %}
+      <div class="app-text">
+        {% if app.icon %}<img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="72" height="72">{% endif %}
+        <p class="label">{{ app.kind | escape }}{% unless app.app_store %} · {{ app.status | default: "Coming soon" | escape }}{% endunless %}</p>
+        <h3>{{ app.name | escape }}</h3>
+        <p class="app-pitch">{{ app.pitch | escape }}</p>
+        <p class="app-links">
+          {% if app.app_store %}<a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>{% endif %}
+          <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
+          <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
+        </p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="promise" aria-label="Our promise">
+  <p class="visually-hidden">{{ site.promise.says | escape }}</p>
+  <p class="promise-lines" aria-hidden="true">
+    {% for word in site.promise.struck %}<s>{{ word | escape }}</s>
+    {% endfor %}<span>{{ site.promise.instead | escape }}</span>
+  </p>
+</section>
+
+<script src="{{ '/assets/plates.js' | relative_url }}" defer></script>
