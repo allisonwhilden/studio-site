@@ -6,11 +6,11 @@ title: Privacy
 
 Our apps collect no personal data. There are no accounts, no ads, no analytics and no tracking. What you enter in an app stays on your device, unless you turn on an optional feature that sends it somewhere, and the app's own policy says what that feature sends and where.
 
-Each app also has its own short privacy policy. It is linked from the app's Settings screen and its App Store page.
+Each app also has its own short privacy policy. You can reach it from inside the app or from the [home page]({{ "/" | relative_url }}).
 
 ## Purchases
 
-Purchases go through Apple. We never see your payment details.
+Purchases in our iPhone apps go through Apple. We never see your payment details.
 
 ## This website
 
