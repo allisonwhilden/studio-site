@@ -25,12 +25,19 @@ layout: base
         <p class="label">{{ app.kind | escape }}{% if app.platform %} · {{ app.platform | escape }}{% endif %}{% unless live %} · {{ app.status | default: "Coming soon" | escape }}{% endunless %}</p>
         <h3>{{ app.name | escape }}</h3>
         <p class="app-pitch">{{ app.pitch | escape }}</p>
+{%- assign support_url = app.slug | prepend: '/' | append: '/support/' -%}
+        {%- assign privacy_url = app.slug | prepend: '/' | append: '/privacy/' -%}
+        {%- assign support_page = site.pages | where: "url", support_url | first -%}
+        {%- assign privacy_page = site.pages | where: "url", privacy_url | first -%}
+        {%- comment -%} Support and Privacy show up once the app has those pages. {%- endcomment -%}
+        {%- if live or support_page or privacy_page %}
         <p class="app-links">
           {% if app.app_store %}<a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>{% endif %}
           {% if app.web %}{% assign start = app.web | slice: 0, 4 %}<a class="app-store" href="{% if start == 'http' %}{{ app.web }}{% else %}{{ app.web | prepend: '/' | relative_url }}{% endif %}">Open {{ app.name | escape }}</a>{% endif %}
-          <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
-          <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
+          {% if support_page %}<a href="{{ support_url | relative_url }}">Support</a>{% endif %}
+          {% if privacy_page %}<a href="{{ privacy_url | relative_url }}">Privacy</a>{% endif %}
         </p>
+        {%- endif %}
       </div>
     </li>
     {% endfor %}
