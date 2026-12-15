@@ -1,6 +1,6 @@
 /* Draws the picture above each app on the home page. Each app has its own small
    thing to play with: Heddle weaves a draft, Scrap Basket shakes out a quilt,
-   Skein & Co. knits another piece.
+   Skein & Co. knits another piece, Origami Steps makes the next fold.
    A new app gets a new entry in PLATES below.
    Plain script, no libraries. Without it the page still reads fine. */
 (function () {
@@ -498,9 +498,294 @@
     return made;
   }
 
+  /* ---------- Origami Steps: one fold at a time, drawn the way origami diagrams are ---------- */
+
+  var DESK = "#dde5e1", SHEET = "#fbfaf6", FOLD_INK = "#2a2a2c", FOLD_ARROW = "#c8402a";
+
+  // Each model is a flat sheet and its folds, in order. A fold has a line, a corner on the
+  // side that moves, and the words for the step. Every fold takes all the layers on that side.
+  // "crease" folds over and comes back. Points are in a square that runs from 0 to 1.
+  var MODELS = [
+    { name: "Fox", color: "#e0703a", sheet: [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]], folds: [
+      { line: [[0, 0.5], [1, 0.5]], move: [0.5, 0], text: "top corner down" },
+      { line: [[0.5, 1], [0.8, 0.5]], move: [1, 0.5], text: "right corner up" },
+      { line: [[0.5, 1], [0.2, 0.5]], move: [0, 0.5], text: "left corner up" },
+      { line: [[0.3, 0.87], [0.7, 0.87]], move: [0.5, 1], text: "tip up for the nose" }
+    ] },
+    { name: "Tulip", color: "#e26078", sheet: [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]], folds: [
+      { line: [[0, 0.5], [1, 0.5]], move: [0.5, 1], text: "bottom corner up" },
+      { line: [[0.5, 0.5], [0.8, 0.3]], move: [1, 0.5], text: "right corner up" },
+      { line: [[0.5, 0.5], [0.2, 0.3]], move: [0, 0.5], text: "left corner up" }
+    ] },
+    { name: "Plane", color: "#b9d2ea", sheet: [[0.15, 0], [0.85, 0], [0.85, 1], [0.15, 1]], folds: [
+      { line: [[0.5, 0], [0.5, 1]], move: [0.15, 0.5], text: "in half and unfold", crease: true },
+      { line: [[0.15, 0.35], [0.5, 0]], move: [0.15, 0], text: "left corner to the middle" },
+      { line: [[0.85, 0.35], [0.5, 0]], move: [0.85, 0], text: "right corner to the middle" },
+      { line: [[0.5, 0], [0.15, 0.845]], move: [0.15, 0.35], text: "left edge to the middle" },
+      { line: [[0.5, 0], [0.85, 0.845]], move: [0.85, 0.35], text: "right edge to the middle" }
+    ] }
+  ];
+  var FOLD_START = 2; // the page opens part way through the fox, which is a better picture than a blank sheet
+
+  function mirror(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
+    return [2 * (a[0] + t * dx) - p[0], 2 * (a[1] + t * dy) - p[1]];
+  }
+  function sideOf(p, a, b) { return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]); }
+
+  // The part of a shape on one side of a line, or null when there is none. Shapes have no dents.
+  function sidePart(pts, a, b, sign) {
+    var out = [], tiny = 1e-9;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], q = pts[(i + 1) % pts.length], sp = sideOf(p, a, b) * sign, sq = sideOf(q, a, b) * sign;
+      if (sp >= -tiny) out.push(p);
+      if ((sp > tiny && sq < -tiny) || (sp < -tiny && sq > tiny)) {
+        var t = sp / (sp - sq);
+        out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]);
+      }
+    }
+    var area = 0;
+    for (var j = 0; j < out.length; j++) {
+      var u = out[j], v = out[(j + 1) % out.length];
+      area += u[0] * v[1] - v[0] * u[1];
+    }
+    return Math.abs(area) > 1e-6 ? out : null;
+  }
+
+  // Splits the layers at a fold: the ones that stay, and the ones that move, bottom layer first.
+  function splitAt(layers, fold) {
+    var a = fold.line[0], b = fold.line[1], sign = sideOf(fold.move, a, b) > 0 ? 1 : -1, stays = [], movers = [];
+    for (var i = 0; i < layers.length; i++) {
+      var stay = sidePart(layers[i].pts, a, b, -sign), move = sidePart(layers[i].pts, a, b, sign);
+      if (stay) stays.push({ pts: stay, up: layers[i].up });
+      if (move) movers.push({ pts: move, up: layers[i].up });
+    }
+    return { stays: stays, movers: movers };
+  }
+
+  // The moving layers part way over. turn runs from 1 (not started) through 0 (on edge) to -1 (landed).
+  // Past the half way point they show their other side, and the pile is in the opposite order.
+  function turned(movers, fold, turn) {
+    var out = [];
+    for (var i = 0; i < movers.length; i++) {
+      var pts = [];
+      for (var k = 0; k < movers[i].pts.length; k++) {
+        var p = movers[i].pts[k], m = mirror(p, fold.line[0], fold.line[1]);
+        var mx = (p[0] + m[0]) / 2, my = (p[1] + m[1]) / 2;
+        pts.push([mx + (p[0] - mx) * turn, my + (p[1] - my) * turn]);
+      }
+      out.push({ pts: pts, up: turn < 0 ? !movers[i].up : movers[i].up });
+    }
+    if (turn < 0) out.reverse();
+    return out;
+  }
+
+  // The sheet after its first few folds: its layers from the bottom up, and its crease lines.
+  function foldedTo(model, steps) {
+    var layers = [{ pts: model.sheet, up: false }], creases = [];
+    for (var i = 0; i < steps; i++) {
+      var fold = model.folds[i];
+      if (fold.crease) { creases.push(fold.line); continue; }
+      var parts = splitAt(layers, fold);
+      layers = parts.stays.concat(turned(parts.movers, fold, -1));
+    }
+    return { layers: layers, creases: creases };
+  }
+
+  // Where a line runs across the layers, as two end points, or null.
+  function across(layers, line) {
+    var a = line[0], b = line[1], lo = Infinity, hi = -Infinity;
+    for (var i = 0; i < layers.length; i++) {
+      var pts = layers[i].pts;
+      for (var k = 0; k < pts.length; k++) {
+        var p = pts[k], q = pts[(k + 1) % pts.length], sp = sideOf(p, a, b), sq = sideOf(q, a, b);
+        if ((sp > 0) === (sq > 0) && Math.abs(sp) > 1e-9 && Math.abs(sq) > 1e-9) continue;
+        var t = Math.abs(sp - sq) < 1e-12 ? 0 : sp / (sp - sq);
+        var x = p[0] + t * (q[0] - p[0]), y = p[1] + t * (q[1] - p[1]);
+        var along = ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / (Math.pow(b[0] - a[0], 2) + Math.pow(b[1] - a[1], 2));
+        lo = Math.min(lo, along); hi = Math.max(hi, along);
+      }
+    }
+    if (hi - lo < 1e-6) return null;
+    return [[a[0] + lo * (b[0] - a[0]), a[1] + lo * (b[1] - a[1])], [a[0] + hi * (b[0] - a[0]), a[1] + hi * (b[1] - a[1])]];
+  }
+
+  // Which model and which step a turn lands on. Each model has one more stop than it has folds: the finished piece.
+  function foldStop(turn) {
+    var n = turn + FOLD_START, total = 0;
+    for (var i = 0; i < MODELS.length; i++) total += MODELS[i].folds.length + 1;
+    n = ((n % total) + total) % total;
+    for (var m = 0; m < MODELS.length; m++) {
+      if (n <= MODELS[m].folds.length) return { model: MODELS[m], step: n };
+      n -= MODELS[m].folds.length + 1;
+    }
+  }
+
+  function drawFold(canvas, state, W, animate) {
+    var H = Math.round(W * 0.62);
+    var ctx = prepare(canvas, W, H);
+    var now = foldStop(state.turn), was = foldStop(state.turn - 1);
+    var model = now.model, count = model.folds.length;
+    var made = now.step < count
+      ? { name: model.name + " " + (now.step + 1) + " of " + count + ": " + model.folds[now.step].text,
+          alt: "An origami diagram of a " + model.name.toLowerCase() + ", step " + (now.step + 1) + " of " + count + ". A dashed line and an arrow show the next fold: " + model.folds[now.step].text + "." }
+      : { name: model.name + ", folded", alt: "A folded paper " + model.name.toLowerCase() + "." };
+
+    // A view fits the sheet, and the arrow for its next fold, into the picture.
+    var viewOf = function (at) {
+      var sheet = foldedTo(at.model, at.step), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      var take = function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); };
+      for (var i = 0; i < sheet.layers.length; i++) for (var k = 0; k < sheet.layers[i].pts.length; k++) take(sheet.layers[i].pts[k]);
+      var next = at.model.folds[at.step];
+      if (next) take(mirror(next.move, next.line[0], next.line[1]));
+      var scale = Math.min((W - 56) / (x1 - x0), (H - 52) / (y1 - y0), H * 1.25);
+      return { scale: scale, x: W / 2 - scale * (x0 + x1) / 2, y: H / 2 + 5 - scale * (y0 + y1) / 2 };
+    };
+    var blend = function (a, b, t) { return { scale: a.scale + (b.scale - a.scale) * t, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; };
+
+    var trace = function (view, pts, dx, dy) {
+      ctx.beginPath();
+      for (var k = 0; k < pts.length; k++) {
+        var x = view.x + pts[k][0] * view.scale + (dx || 0), y = view.y + pts[k][1] * view.scale + (dy || 0);
+        if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+    };
+    var paper = function (view, layers, color) {
+      ctx.fillStyle = "rgba(38,52,46,0.13)";
+      for (var s = 0; s < layers.length; s++) { trace(view, layers[s].pts, 0, 3); ctx.fill(); }
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = FOLD_INK;
+      for (var i = 0; i < layers.length; i++) {
+        trace(view, layers[i].pts);
+        ctx.fillStyle = layers[i].up ? color : SHEET;
+        ctx.fill();
+        ctx.stroke();
+      }
+    };
+    var rule = function (view, line, dash, width, alpha) {
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      ctx.setLineDash(dash);
+      ctx.lineWidth = width;
+      ctx.lineCap = "butt";
+      ctx.strokeStyle = FOLD_INK;
+      ctx.beginPath();
+      ctx.moveTo(view.x + line[0][0] * view.scale, view.y + line[0][1] * view.scale);
+      ctx.lineTo(view.x + line[1][0] * view.scale, view.y + line[1][1] * view.scale);
+      ctx.stroke();
+      ctx.restore();
+    };
+    var head = function (x, y, angle, hollow) {
+      var size = 8;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - size * Math.cos(angle - 0.42), y - size * Math.sin(angle - 0.42));
+      ctx.lineTo(x - size * Math.cos(angle + 0.42), y - size * Math.sin(angle + 0.42));
+      ctx.closePath();
+      ctx.fillStyle = hollow ? DESK : FOLD_ARROW;
+      ctx.fill();
+      ctx.stroke();
+    };
+    // Standard notation for the next fold: a dashed valley line and a curved arrow from the
+    // corner to where it lands. A crease gets an arrow that goes and comes back.
+    var notation = function (view, sheet, fold) {
+      var span = across(sheet.layers, fold.line);
+      if (span) {
+        var dx = span[1][0] - span[0][0], dy = span[1][1] - span[0][1], reach = 0.035 / Math.sqrt(dx * dx + dy * dy);
+        rule(view, [[span[0][0] - dx * reach, span[0][1] - dy * reach], [span[1][0] + dx * reach, span[1][1] + dy * reach]], [6, 4], 1.2, 1);
+      }
+      var from = fold.move, to = mirror(from, fold.line[0], fold.line[1]);
+      var ax = view.x + from[0] * view.scale, ay = view.y + from[1] * view.scale, bx = view.x + to[0] * view.scale, by = view.y + to[1] * view.scale;
+      var vx = bx - ax, vy = by - ay, length = Math.sqrt(vx * vx + vy * vy), bend = Math.min(26, length * 0.28);
+      var cx = (ax + bx) / 2 - vy / length * bend, cy = (ay + by) / 2 + vx / length * bend;
+      // Stop the arrow a little short of each end, so its head sits clear of the corner.
+      var near = function (px, py, k) { return [px + (cx - px) * k, py + (cy - py) * k]; };
+      var start = near(ax, ay, 0.1), end = near(bx, by, 0.1);
+      ctx.strokeStyle = FOLD_ARROW;
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(start[0], start[1]);
+      ctx.quadraticCurveTo(cx, cy, end[0], end[1]);
+      ctx.stroke();
+      ctx.lineWidth = 1.2;
+      head(end[0], end[1], Math.atan2(end[1] - cy, end[0] - cx), false);
+      if (fold.crease) head(start[0], start[1], Math.atan2(start[1] - cy, start[0] - cx), true);
+    };
+    // The whole picture: the desk, a bar that fills as the steps go by, the sheet and its marks.
+    var scene = function (view, sheet, layers, done, fold, fade) {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = DESK;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(42,42,44,0.14)";
+      ctx.fillRect(14, 12, W - 28, 3);
+      ctx.fillStyle = FOLD_ARROW;
+      ctx.fillRect(14, 12, (W - 28) * done, 3);
+      ctx.globalAlpha = fade;
+      paper(view, layers, sheet.color);
+      for (var i = 0; i < sheet.creases.length; i++) {
+        var span = across(layers, sheet.creases[i]);
+        if (span) rule(view, span, [], 0.7, 0.5);
+      }
+      if (fold) notation(view, { layers: layers }, fold);
+      ctx.globalAlpha = 1;
+    };
+    var rest = function (at, done, fade, drop) {
+      var sheet = foldedTo(at.model, at.step), view = viewOf(at);
+      sheet.color = at.model.color;
+      if (drop) view = { scale: view.scale, x: view.x, y: view.y + drop };
+      scene(view, sheet, sheet.layers, done, at.model.folds[at.step] || null, fade);
+    };
+
+    if (!animate || still.matches) {
+      stop(state);
+      rest(now, now.step / count, 1, 0);
+      return made;
+    }
+
+    if (now.step === 0) {
+      // A fresh sheet: the finished piece slips away and the new sheet settles in its place.
+      var oldCount = was.model.folds.length;
+      run(state, function (ms) {
+        var t = Math.min(1, ms / 520);
+        if (t < 0.45) rest(was, 1 - t / 0.45, 1 - t / 0.45, t / 0.45 * 14);
+        else rest(now, 0, (t - 0.45) / 0.55, (1 - easeOut((t - 0.45) / 0.55)) * -16);
+        if (t < 1) return false;
+        rest(now, 0, 1, 0);
+        return true;
+      });
+      return made;
+    }
+
+    // One fold: the moving layers swing over the fold line and land. A crease swings back again.
+    var fold = model.folds[now.step - 1], before = foldedTo(model, now.step - 1), parts = splitAt(before.layers, fold);
+    var fromView = viewOf(was), toView = viewOf(now), length = fold.crease ? 900 : 620;
+    before.color = model.color;
+    run(state, function (ms) {
+      var t = Math.min(1, ms / length), turn, view;
+      if (fold.crease) {
+        turn = Math.cos(Math.PI * easeInOut(t < 0.5 ? t * 2 : 2 - t * 2));
+        view = fromView;
+      } else {
+        turn = Math.cos(Math.PI * easeInOut(t));
+        view = blend(fromView, toView, easeInOut(t));
+      }
+      var creases = fold.crease && t > 0.5 ? before.creases.concat([fold.line]) : before.creases;
+      scene(view, { color: model.color, creases: creases }, parts.stays.concat(turned(parts.movers, fold, turn)), (now.step - 1 + t) / count, null, 1);
+      if (t < 1) return false;
+      rest(now, now.step / count, 1, 0);
+      return true;
+    });
+    return made;
+  }
+
   /* ---------- Every picture on the page ---------- */
 
-  var PLATES = { draft: drawDraft, quilt: drawQuilt, shop: drawShop };
+  var PLATES = { draft: drawDraft, quilt: drawQuilt, shop: drawShop, fold: drawFold };
 
   var plates = [];
   var nodes = document.querySelectorAll("[data-plate]");

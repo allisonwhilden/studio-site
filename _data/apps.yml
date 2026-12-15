@@ -1,7 +1,8 @@
 # The apps on the home page, newest first. One entry per app.
 #
 # name:        the app's name
-# slug:        its folder here, where its support and privacy pages live
+# slug:        its folder here, where its support and privacy pages live. The Support and
+#              Privacy links show up once those pages exist.
 # kind:        two or three words for what it is
 # platform:    where it runs, for example iPhone or Web
 # pitch:       one sentence
@@ -13,6 +14,18 @@
 # app_store:   the App Store link. Add it when the app is live and it replaces the status.
 # web:         for a web app, where it opens. A folder on this site (origami/) or a full
 #              address (https://...). Add it when the app is live and it replaces the status.
+
+- name: Origami Steps
+  slug: origami-steps
+  kind: Origami guide
+  platform: Web
+  pitch: Turns a long origami video into steps you can skim, with a looping clip for each tricky fold.
+  plate: fold
+  plate_action: Next fold
+  icon:
+  status: Coming soon
+  app_store:
+  web:
 
 - name: Heddle
   slug: heddle
