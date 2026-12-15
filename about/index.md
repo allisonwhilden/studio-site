@@ -4,7 +4,7 @@ title: About
 
 # About the studio
 
-Thoughtful Things is one designer and an army of AI agents. Together we make small iPhone apps and games, and we take the time to get them right.
+Thoughtful Things is one designer and an army of AI agents. Together we make small apps and games, and we take the time to get them right.
 
 ## The idea
 

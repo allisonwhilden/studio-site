@@ -21,11 +21,13 @@ layout: base
       {% endif %}
       <div class="app-text">
         {% if app.icon %}<img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="72" height="72">{% endif %}
-        <p class="label">{{ app.kind | escape }}{% unless app.app_store %} · {{ app.status | default: "Coming soon" | escape }}{% endunless %}</p>
+        {%- assign live = app.app_store | default: app.web %}
+        <p class="label">{{ app.kind | escape }}{% if app.platform %} · {{ app.platform | escape }}{% endif %}{% unless live %} · {{ app.status | default: "Coming soon" | escape }}{% endunless %}</p>
         <h3>{{ app.name | escape }}</h3>
         <p class="app-pitch">{{ app.pitch | escape }}</p>
         <p class="app-links">
           {% if app.app_store %}<a class="app-store" href="{{ app.app_store }}">Get it on the App Store</a>{% endif %}
+          {% if app.web %}{% assign start = app.web | slice: 0, 4 %}<a class="app-store" href="{% if start == 'http' %}{{ app.web }}{% else %}{{ app.web | prepend: '/' | relative_url }}{% endif %}">Open {{ app.name | escape }}</a>{% endif %}
           <a href="{{ app.slug | append: '/support/' | relative_url }}">Support</a>
           <a href="{{ app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
         </p>

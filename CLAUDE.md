@@ -1,11 +1,12 @@
 # House rules: studio-site
 
-This is the public website for Allison's one-person iOS studio, published with GitHub Pages from `main`. It holds the studio home page and each app's privacy and support pages. Allison works from her phone. Keep messages short.
+This is the public website for Allison's one-person app studio, published with GitHub Pages from `main`. It holds the studio home page and each app's privacy and support pages. Allison works from her phone. Keep messages short.
 
 ## What lives here
 
 - `index.md`: home page headline and intro.
 - `_data/apps.yml`: the apps shown on the home page. Icons go in `assets/icons/`.
+- The studio makes iPhone apps and web apps. The site's own words say "apps and games". Each app's entry says where it runs.
 - `<app-slug>/privacy/index.md` and `<app-slug>/support/index.md`: copied unchanged from an app repo's `store/privacy-policy.md` and `store/support.md`. The app repo is the source. Edit the policy there first, then copy it here.
 - `support/`, `privacy/`, `404.md`: studio-wide pages.
 - `_layouts/`, `_includes/` and `assets/main.scss`: the site's own page frame and styles. Minima stays in `_config.yml` as a fallback and is not used.

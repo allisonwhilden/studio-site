@@ -3,7 +3,7 @@ title: Home
 layout: home
 ---
 
-# Small, *carefully* made iPhone apps and games.
+# Small, *carefully* made apps and games.
 
 Made by one designer and an army of AI agents. The agents do the building. A human does the thinking. [More about the studio](about/)
 

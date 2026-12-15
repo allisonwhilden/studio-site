@@ -2,7 +2,7 @@
 
 The studio's public website, published free with GitHub Pages at **https://allisonwhilden.github.io/studio-site/**.
 
-Every App Store app needs a public privacy policy URL and support URL. They live here, and each app's Settings screen links to them. The site is plain Markdown: GitHub Pages turns it into web pages, with no code to maintain.
+The studio makes iPhone apps and web apps. This site is their home page. Every App Store app also needs a public privacy policy URL and support URL. They live here, and each app's Settings screen links to them. The site is plain Markdown: GitHub Pages turns it into web pages, with no code to maintain.
 
 ## Turn on GitHub Pages (once)
 
@@ -23,7 +23,7 @@ tide-timer/support/index.md   copy of store/support.md
 ```
 
 1. Create those two files here, and paste in the whole content of the app repo's `store/privacy-policy.md` and `store/support.md`, including the `---` lines at the top.
-2. Add the app to the top of `_data/apps.yml`. The notes at the top of that file say what each line means. Its icon goes in `assets/icons/` when there is one.
+2. Add the app to the top of `_data/apps.yml`. The notes at the top of that file say what each line means. For a web app, set `platform: Web` and put where it opens in `web:`. Its icon goes in `assets/icons/` when there is one.
 3. Commit, wait a minute, and check that both pages open:
    - https://allisonwhilden.github.io/studio-site/tide-timer/privacy/
    - https://allisonwhilden.github.io/studio-site/tide-timer/support/
